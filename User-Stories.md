@@ -146,37 +146,40 @@ As a **logged in user**, I want to **navigate to the landing page**, so that I c
 3. **When** I click on a resource on the map
    - **Then** then I will be redirected to the login/sign up page.
 
-## Add recipe to a Cupboard
-As a user, I want to be able to add a recipe to my cupboard.
+## Post a resource
+As a user, I want to be able to post a resource for the community.
 
 ### Questions
-- Will the the user need to be logged in to see their cupboards?
-  - Yes
-- How many cupboards will a user have?
-  - The user will have 3 cupboards: cooked, uncooked, favorited
-- How can a user add a cupboard?
-  - The user will just need to push a button that says something along the lines of "Add to Cupboard".
+- Will the the user need to be logged in to see their resource?
+  - No, but will not be able to claim
+- Will there be a limit to how many resources a user can post?
+  -  No.
+- How can a user post a resource?
+  - The user will enter a name, description, image, quantity, quantity, location, (and a start and end time if applicable) and will have a form that a logged in user can then claim the resource.
 
 ### Acceptance Criteria
 
 1. **Given** that I'm a **logged-in user**, and
-   - **When** I'm on the  route `/recipes/:id`
-   - **Then** there will be a button to add the recipe to a cupboard
-1
-## Delete recipe from a Cupboard
-As a **logged-in user**, I want to be able to delete a recipe to my cupboard.
+   - **When** I'm on the  route `/`
+   - **Then** there will be a button to post a resource
+
+## Delete resource
+As a **logged-in user**, I want to be able to delete a resource I posted.
 
 ### Questions
-- What routes should use to add recipes to a cupboard?
-  - adding later
-- Is this action recoverable?
-  - yes, recipes can be added back to a users cupboard
+- What routes should use to post resources?
+  - '/resources'
+- What routes should use to get a resource?
+  - '/resources/:id'
+- What routes should use to delete a resource?
+  - '/resources/:id'
+
 
 ### Acceptance Criteria
 
 1. **Given** that I'm a user who is logged in and
-   - **When** I'm on the  route `GET /cupboards/:id`
-   - **Then** there will be a button to delete the recipe from a cupboard
+   - **When** I'm on the  route `GET /resources/:id`
+   - **Then** there will be a button to delete the resource
 
 ## Create a Rating
 
