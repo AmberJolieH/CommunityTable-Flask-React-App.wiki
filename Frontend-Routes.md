@@ -1,5 +1,15 @@
 User-facing routes
 
+-'/' -- landing page
+='/login' --login
+-'/signup' -- signup
+-'/categories' -- list of resource categories
+-'/categories/:category' -- list of resources in a category
+-'/resources/:id' -- specific resource detail
+
+-'/api/auth/login' -- login
+-'/api/auth/signup' -- signup
+
 ## `/login`
 
 Log In Page
