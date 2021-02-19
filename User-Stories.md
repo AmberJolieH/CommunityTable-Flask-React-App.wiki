@@ -227,7 +227,6 @@ As a **logged in user**, I want to **claim a resource**, so that I can **mark a 
 2. **When** I fill out the form and hit submit with valid information
    - **Then** I will receive a message that the resource has been claimed and the quantity should update on the page.
 
-<<<<<<< HEAD
 ## Search
 
 As a **user(loggin in or logged out)**, I want to be able to search the interactive map, so that I can **find resources that i need**.
@@ -244,7 +243,6 @@ As a **user(loggin in or logged out)**, I want to be able to search the interact
 1. **Given** that I'm a user who is logged in or logged out and
    - **When** I'm on the `/` route
    - **Then** there I will be abel to utilize the search bar or filter drop down.
-=======
 ## View Resources Available on Interactive Map
 
 As a **logged in (or unauthorized user)** I should be able to **view an interactive map with resources available in any given area.**
@@ -263,4 +261,3 @@ I should be able to **search and use filters** to find specific resources to vie
 1. **Given** I am a Logged in user or an unauthorized user
 **When** I visit the landing page
 **Then** i should be able to view the interactive map
->>>>>>> 0026daa4812859db44353dd83deebac4a7f2c84f
