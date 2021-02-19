@@ -226,3 +226,22 @@ As a **logged in user**, I want to **claim a resource**, so that I can **mark a 
    - **Then** I will see information about the resource and a form to fill out specifying my contact information and how much of the resource I wish to claim.
 2. **When** I fill out the form and hit submit with valid information
    - **Then** I will receive a message that the resource has been claimed and the quantity should update on the page.
+
+## View Resources Available on Interactive Map
+
+As a **logged in (or unauthorized user)** I should be able to **view an interactive map with resources available in any given area.**
+I should be able to **search and use filters** to find specific resources to view on the map.
+
+### Questions
+- Will I be able to view the map without logging in?
+  - Yes
+- Will I be able to use search functions on the map?
+  - Yes
+- Can I change locations on the map?
+  - Yes
+
+### Acceptance Criteria
+
+1. **Given** I am a Logged in user or an unauthorized user
+**When** I visit the landing page
+**Then** i should be able to view the interactive map
