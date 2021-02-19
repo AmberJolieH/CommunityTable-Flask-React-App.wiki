@@ -1,6 +1,6 @@
 Welcome to the CommunityTable wiki!
 
-[Feature List](./feature-list) 
+[Feature List](./feature-list)
 
 [User Stories](./user-stories)
 
