@@ -101,44 +101,50 @@ on this device**.
 
 ...Questions and Acceptance Criteria
 
-## See all the Recipes
-
-As a **logged-in user**, I want to **see all the recipes in GoodCooks**, so that I can **view individual recipes, rate recipes, and save recipes**.
+## Landing Page
+As a **logged out user**, I want to **navigate to the landing page**, so that I can **view the signup and login buttons, read the about section, and view the map that displays what resources are around my area**.
 
 ### Questions
-- Will the user need to be logged in to see the recipes?
-  - Users can see recipes whether logged in or logged out
-- What routes should we use for viewing all the recipes?
-  - User will view all recipes at the `/recipes` route
-- What will happen when the user clicks on a recipe?
-  - User will be directed to the `recipe/:id` route for the recipe
-- What happens when the user saves the recipe?
-  - The recipe is added the `To Cook` cupboard
-- What route will this call when the user saves the recipe?
-  - This will call the `POST /api/recipes/:id/cupboard/toCook` route
-- What happens if the recipe is already saved in the `To Cook` or `Cooked` cupboards?
-  - The button would display which cupboard was already located and display a drop down if they wished to change it
-- What happens when the user leaves a rating for a recipe?
-  - The recipe will have a rating added to it for the number of stars the user clicks
-- What route will this call when the user rates the recipe?
-  - This will call the `POST /api/recipes/:id/ratings/` route
-- What happens if the has already rated the recipe?
-  - The user's current rating will be displayed next to the recipe and they can edit it if they choose to
+- What will the user see when navigating to the page?
+  - The user will see a navbar which includes the sign up and login buttons. Beneath the bar will be the about the website section and the map showing different resources available. The user will also see recently added resources.
+- What will the map display for the user?
+  - The map will display resources available in their area.
+- What options will the map have for the user?
+  - The map can filter out resources by type and date
+- What happens when the user clicks on the resource?
+  - The user will be navigated to the resource detail page.
 
 ### Acceptance Criteria
 
 1. **Given** that I'm a user who has not signed up yet and
-   - **When** I'm on the `/recipes` route
-   - **Then** there will be recipes to view, but I will not be able to rate or save recipes.
-2. **When** I click on a recipe link
-   - **Then** I will be redicted to that recipe's page of route `/recipes/:id`.
-3. **When** I try to save or rate a recipe
-   - **Then** there will be a popup message that say `Please login or sign up in order to save or rate recipes`.
-3. **Given** that I am a user that is logged in
-   - **When** I click on a recipe link
-   - **Then** I will be redicted to that recipe's page of route `/recipes/:id`.
-4. **When** I try to save a recipe
-   - **Then** I will be redicted to that recipe's page of route `/recipes/:id`.
+   - **When** I navigate to the home page
+   - **Then** I will see a login button, a sign up button, and a map with resources in an area near me.
+2. **When** I click to filter the map based on resources
+   - **Then** the map will update based on the filter.
+3. **When** I click on a resource on the map
+   - **Then** then I will be redirected to the resource detail page.
+
+As a **logged in user**, I want to **navigate to the landing page**, so that I can **view the map with resources around me and recently added resources**.
+
+### Questions
+- What will the user see when navigating to the page?
+  - The user will see a navbar which has links around the website and a log out button.
+- What will the map display for the user?
+  - The map will display resources available in their area.
+- What options will the map have for the user?
+  - The map can filter out resources by type and date.
+- What happens when the user clicks on the resource?
+  - The user will be navigated to the individual resource page.
+
+### Acceptance Criteria
+
+1. **Given** that I'm a user who is logged in
+   - **When** I navigate to the home page
+   - **Then** I will see a navbar with links, a map with resources, and a list of resources recently added.
+2. **When** I click to filter the map based on resources
+   - **Then** the map will update based on the filter.
+3. **When** I click on a resource on the map
+   - **Then** then I will be redirected to the login/sign up page.
 
 ## Add recipe to a Cupboard
 As a user, I want to be able to add a recipe to my cupboard.
