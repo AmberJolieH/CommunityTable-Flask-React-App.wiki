@@ -353,3 +353,23 @@ other users on GoodCooks**.
    - **Then** I will see 4 random recipes with the ability to go to their page, save them, or rate them.
 4. **When** I click on the logout button
    - **Then** I will be logged out and shown the homepage again without the welcome user message and access to cupboards or rating/saving recipes.
+
+
+## Claim a Resource
+As a **logged in user**, I want to **claim a resource**, so that I can **mark a resource as one I want to pick up**.
+
+### Questions
+- Where will the user be able to claim a resource?
+  - The user will claim a resource after navigating to the resource details page.
+- How will the user claim a resource?
+  - The user will fill out the claim resource form. The claim resource form will ask for how to contact the user and the quantity of the resource if applicable.
+- What happens when the form is submitted?
+  - An email is sent to the resource poster notifying them of the claimer and their contact information.
+
+### Acceptance Criteria
+
+1. **Given** that I'm a user
+   - **When** I navigate to the resource details page
+   - **Then** I will see information about the resource and a form to fill out specifying my contact information and how much of the resource I wish to claim.
+2. **When** I fill out the form and hit submit with valid information
+   - **Then** I will receive a message that the resource has been claimed and the quantity should update on the page.
