@@ -186,34 +186,28 @@ As a **logged-in user**, I want to be able to delete a resource I posted.
 ### Acceptance Criteria
 
 1. **Given** that I'm a user who is logged in and
-   - **When** I'm on the  route `GET /resources/:id`
+   - **When** I'm on the route `GET /resources/:id`
    - **Then** there will be a button to delete the resource
 
-## Create a Rating
+## View a resource
 
-As a **logged-in user**, I want to **create a rating via a form at the bottom of the
-recipe page**, so that I can **tell others my thoughts on the recipe**.
+As a **user(loggin in or logged out)**, I want to be able to view the resource details, so that I can **See if i want to signup/login/claim**.
 
 ### Questions
 
-- Will the user need to provide a star rating and a text rating?
-  - No. Only a star rating is required. The user may leave the text field blank.
-- How can a user leave a rating?
-  - The user can leave just a star rating by clicking the stars below each recipe, or leave a full review.
+-What will the user see on the details page?
+  - they will see the image of the resource, the name of the resource, the name of the user that posted it, the details, start and end date, quantity and category.
+- Will the user need to be signed in to claim?
+    -yes, on load of page, if the user is not logged in the claim button's inner html will be 'log in to claim'
 
 ### Acceptance Criteria
 
 1. **Given** that I'm a user who is logged in and
-   - **When** I'm on the `/recipes/:id` route
-   - **Then** there will be five empty stars to give a rating and/or a button to submit a full review.
-2. **When** I try to leave a review without providing a star rating
-   - **Then** at the top of the form, I will see a red message
-     `A star rating is required to submit a rating.`
-3. **Given** that I have already left a review on a recipe
-    **When** I try to update the review and
-    **When** I am on the `/recipes/:id/ratings`
-      - **Then** I will see an edit button that reads
-        `Edit your rating.`
+   - **When** I'm on the `/resources/:id` route
+   - **Then** there will be all of the details of the resource as well as a button(form) to claim (or sign in to claim if not logged in)
+
+2. **When** I try to claim a  product while logged in
+   - **Then** the form will ask me to input my name, email, phone and a message so that the poster can contact me.
 
 ## Edit a Rating
 
