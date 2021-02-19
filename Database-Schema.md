@@ -1,5 +1,5 @@
 Schema for PostgresQL using Sequelize ORM
-[[images/CommunityTableSchema.png]]
+[[images/CommunityTablesSchema.png]]
 
 ## `Users`
 
