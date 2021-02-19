@@ -16,24 +16,25 @@ Log In Page
 
 ### Routes Used
 
-- [`GET /users/login`]
-- [`POST/users/login`]
+- [`GET /login`]
+- [`POST /api/auth/login`]
 
-## `/register`
+## `/signup`
 
 Registration page
 
 ### Routes Used
 
-- [`GET /users/register`]
-- [`POST /users/register`]
+- [`GET /signup`]
+- [`POST /api/auth/signup`]
 
-## `/home`
+## `/`
 
-Authentication required to access
+Authentication required to claim
 
-Navigation bar, list of chirps, chirp creation form, chirp edit form, chirp
-delete button, chirp like/unlike button
+Navigation bar, map of resources, recent resources, search bar
+
+-----------------------------------
 
 ### API Routes Used
 
