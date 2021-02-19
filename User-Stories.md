@@ -83,7 +83,14 @@ try out the site with a demo user login via a single button click on the login
 and signup form**, so that I can **access GoodCooks without having to go through
 the trouble of creating a new account**.
 
-...Questions and Acceptance Criteria
+### Questions
+- Will you need any personal information
+  - No, the demo user button will act without any specific data
+
+### Acceptance Criteria
+1. **Given** That I'm an unauthorized user
+**When** I click on the demo user button
+**Then** I should be able to view and use the site using the Demo User credentials
 
 ## Logout
 
