@@ -25,7 +25,11 @@
    - Claim form sends an email to the resource poster that the resource has been claimed and includes contact information of the claimer
 ## 7. View Resources on Interactive Map
    - Utilizes google maps API in order to dynamically show resources available based on location
-## 8. Production README
+
+## 8. Search
+   - search will enable user to search by name of resource, or filter by category.
+   
+## 9. Production README
    - Brief explanation of what the app is and does
    - Link to live site
    - Link to wiki docs
