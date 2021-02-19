@@ -1,7 +1,7 @@
 ## Login
 
 As an **unauthorized user**, I want to **be able to login to the website via
-a form**, so that I can **access my private information**.
+a form**, so that I can **access my private information**. While not logged in, I should be able to still search and view posts.
 
 ### Questions
 
@@ -11,16 +11,10 @@ a form**, so that I can **access my private information**.
   - User will login via `/login` route
 - Where should the user be redirected after login?
   - User will be redirected to the `/` homepage
-- Will we allow OAuth authentication via a third party?
-  - Not yet -- maybe in a future story
 - What happens if the user doesn't exist yet?
-  - Display the message ```Invalid Login :( please try again.```
+  - login form will fail and throw an error.
 - What happens if the user enters the wrong password?
-  - Display the message ```Invalid Login :( please try again.```
-- Should this story include allowing a user to reset their password?
-  - Not yet -- maybe in a future story
-- Should logging in use session-based or use token-based authentication?
-  - We will use token-based auth for now
+  - login form will fail and throw an error.
 
 ### Acceptance Criteria
 
@@ -30,12 +24,10 @@ a form**, so that I can **access my private information**.
      "Login" button to submit the form.
 2. **When** I try to fill out the form with an invalid email and password
    combination and press Enter or press the "Login" button
-   - **Then** at the top of the form, I will see a red message
-     `Invalid Login :( please try again.`
+   - **Then** I will see an error with the form.
 3. **When** I try to fill out the form with an email that doesn't exist in the
    system and press Enter or press the "Login" button
-   - **Then** at the top of the form, I will see a red message
-     `Invalid Login :( please try again.`
+   - **Then** I will see an error with the form.
 4. **When** I try to fill out the form with a valid email and password and press
    press Enter or press the "Login" button
    - **Then** I will be redirected to the homepage at the `/` route.
@@ -44,24 +36,28 @@ a form**, so that I can **access my private information**.
    - **Then** I will still be logged in
 6. **Given** that I am a logged-out user
    - **When** I try to navigate to the homepage at the `/` route
-   - **Then** I will be redirected to the `/login` route
-
+   - **Then** I can still search and view posts without being able to claim them.
 
 
 ## Signup
 
 As an **unauthorized user**, I want to **be able to sign up for the website
-via a signup form**, so that I can **access GoodCooks**.
+via a signup form**, so that I can **access Community Table**.
 
 ### Questions
 
 - Will the user enter a username and an email address to signup?
+  - User will set a username and enter their email address.
 - Will we confirm their password during signup?
+  - Yes
 - What routes should we use for signup?
+  - We'll use `/signup`
 - Where should the user be redirected after signup?
-- Will we allow OAuth authentication via a third party?
+  - After signing up they should be redirected to the landing page
 - What happens if the user with the username or email already exists?
+ - An error will appear on the form indicating those credentials are in use.
 - What happens if the user enters the wrong password confirmation?
+  - An error will appear on the form indicating the password confirmation didn't match the set password.
 
 ### Acceptance Criteria
 
@@ -73,10 +69,6 @@ via a signup form**, so that I can **access GoodCooks**.
    exists with a valid password and press Enter or press the "Sign Up" button
    - **Then** at the top of the form, I will see a red message
      `User with that email or username already exists.`
-3. **When** I try to fill out the form with a password shorter than 6 characters
-   and press Enter or press the "Sign Up" button
-   - **Then** at the top of the form, I will see a red message
-     `Password must be at least 6 characters long.`
 3. **When** I try to fill out the form with a valid email, username, and
    password and press Enter or press the "Sign Up" button
    - **Then** I will be redirected to the homepage at the `/` route.
@@ -86,12 +78,19 @@ via a signup form**, so that I can **access GoodCooks**.
 
 ## Demo User
 
-As a **first-time user who just wants to demo GoodCooks**, I want to **be able to
+As a **first-time user who just wants to demo Community Table**, I want to **be able to
 try out the site with a demo user login via a single button click on the login
 and signup form**, so that I can **access GoodCooks without having to go through
 the trouble of creating a new account**.
 
-...Questions and Acceptance Criteria
+### Questions
+- Will you need any personal information
+  - No, the demo user button will act without any specific data
+
+### Acceptance Criteria
+1. **Given** That I'm an unauthorized user
+**When** I click on the demo user button
+**Then** I should be able to view and use the site using the Demo User credentials
 
 ## Logout
 
@@ -99,46 +98,61 @@ As a **logged-in user**, I want to **logout via a button on the navigation
 bar**, so that I can **hide my account information to the rest of the users
 on this device**.
 
-...Questions and Acceptance Criteria
+### Questions
+- Will the button be available in the navbar
+  - Yes
+- When the user logs out, where will they be directed?
+  - Back to the landing page at `/`
 
-## See all the Recipes
+### Acceptance Criteria
+1. **Given** That I am a logged in user
+**When** I click the logout button
+**Then** I will be redirected back to the home page and my credentials won't be in use anymore
 
-As a **logged-in user**, I want to **see all the recipes in GoodCooks**, so that I can **view individual recipes, rate recipes, and save recipes**.
+## Landing Page
+As a **logged out user**, I want to **navigate to the landing page**, so that I can **view the signup and login buttons, read the about section, and view the map that displays what resources are around my area**.
 
 ### Questions
-- Will the user need to be logged in to see the recipes?
-  - Users can see recipes whether logged in or logged out
-- What routes should we use for viewing all the recipes?
-  - User will view all recipes at the `/recipes` route
-- What will happen when the user clicks on a recipe?
-  - User will be directed to the `recipe/:id` route for the recipe
-- What happens when the user saves the recipe?
-  - The recipe is added the `To Cook` cupboard
-- What route will this call when the user saves the recipe?
-  - This will call the `POST /api/recipes/:id/cupboard/toCook` route
-- What happens if the recipe is already saved in the `To Cook` or `Cooked` cupboards?
-  - The button would display which cupboard was already located and display a drop down if they wished to change it
-- What happens when the user leaves a rating for a recipe?
-  - The recipe will have a rating added to it for the number of stars the user clicks
-- What route will this call when the user rates the recipe?
-  - This will call the `POST /api/recipes/:id/ratings/` route
-- What happens if the has already rated the recipe?
-  - The user's current rating will be displayed next to the recipe and they can edit it if they choose to
+- What will the user see when navigating to the page?
+  - The user will see a navbar which includes the sign up and login buttons. Beneath the bar will be the about the website section and the map showing different resources available. The user will also see recently added resources.
+- What will the map display for the user?
+  - The map will display resources available in their area.
+- What options will the map have for the user?
+  - The map can filter out resources by type and date
+- What happens when the user clicks on the resource?
+  - The user will be navigated to the resource detail page.
 
 ### Acceptance Criteria
 
 1. **Given** that I'm a user who has not signed up yet and
-   - **When** I'm on the `/recipes` route
-   - **Then** there will be recipes to view, but I will not be able to rate or save recipes.
-2. **When** I click on a recipe link
-   - **Then** I will be redicted to that recipe's page of route `/recipes/:id`.
-3. **When** I try to save or rate a recipe
-   - **Then** there will be a popup message that say `Please login or sign up in order to save or rate recipes`.
-3. **Given** that I am a user that is logged in
-   - **When** I click on a recipe link
-   - **Then** I will be redicted to that recipe's page of route `/recipes/:id`.
-4. **When** I try to save a recipe
-   - **Then** I will be redicted to that recipe's page of route `/recipes/:id`.
+   - **When** I navigate to the home page
+   - **Then** I will see a login button, a sign up button, and a map with resources in an area near me.
+2. **When** I click to filter the map based on resources
+   - **Then** the map will update based on the filter.
+3. **When** I click on a resource on the map
+   - **Then** then I will be redirected to the resource detail page.
+
+As a **logged in user**, I want to **navigate to the landing page**, so that I can **view the map with resources around me and recently added resources**.
+
+### Questions
+- What will the user see when navigating to the page?
+  - The user will see a navbar which has links around the website and a log out button.
+- What will the map display for the user?
+  - The map will display resources available in their area.
+- What options will the map have for the user?
+  - The map can filter out resources by type and date.
+- What happens when the user clicks on the resource?
+  - The user will be navigated to the individual resource page.
+
+### Acceptance Criteria
+
+1. **Given** that I'm a user who is logged in
+   - **When** I navigate to the home page
+   - **Then** I will see a navbar with links, a map with resources, and a list of resources recently added.
+2. **When** I click to filter the map based on resources
+   - **Then** the map will update based on the filter.
+3. **When** I click on a resource on the map
+   - **Then** then I will be redirected to the login/sign up page.
 
 ## Post a resource
 As a user, I want to be able to post a resource for the community.
