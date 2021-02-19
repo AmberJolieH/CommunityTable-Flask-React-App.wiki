@@ -226,3 +226,20 @@ As a **logged in user**, I want to **claim a resource**, so that I can **mark a 
    - **Then** I will see information about the resource and a form to fill out specifying my contact information and how much of the resource I wish to claim.
 2. **When** I fill out the form and hit submit with valid information
    - **Then** I will receive a message that the resource has been claimed and the quantity should update on the page.
+
+## Search
+
+As a **user(loggin in or logged out)**, I want to be able to search the interactive map, so that I can **find resources that i need**.
+
+### Questions
+
+-What will the user be abel to search/filter by?
+  - the search bar will query based on the name or category (or description?) of the resource.
+- Will the user be able to filter results?
+    -yes, they will be able to filter by category type from a drop down.
+
+### Acceptance Criteria
+
+1. **Given** that I'm a user who is logged in or logged out and
+   - **When** I'm on the `/` route
+   - **Then** there I will be abel to utilize the search bar or filter drop down.
