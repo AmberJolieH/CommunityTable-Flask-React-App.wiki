@@ -17,5 +17,6 @@ Routes associates with user authentication.
 Routes for querying and accessing all resource data, all of which return the data as JSON.
 - GET `/`: Returns a list of all resources.
 - GET `/:id`: Returns a specific resource.
+- DELETE`/:id`: Delete the specified resource and return a response if deleted correctly or the error otherwise. 
 - GET `/categories/:id`: Returns a list of all resources of a specified resource category.
 - POST `/create_resource`: Posts a new resource to the resource database and returns the resource if successful or the error if unsuccessful.
