@@ -17,12 +17,12 @@ Home page rendered whether user is logged in our not.
 
 ## '/resources'
 - List of resource categories which will link to a list of all resources in a particular category.
--[`/resources`]
+- [`/resources`]
 
 ## '/categories/:categoryId'
 - List of resources filtered by category parameter.
--[`/categories/:categoryId`]
+- [`/categories/:categoryId`]
 
 ## '/resources/:id'
 - Detail about a specific resource
--[`/resources/:id`]
+- [`/resources/:id`]
