@@ -1,15 +1,4 @@
-User-facing routes
-
--'/' -- landing page
-='/login' --login
--'/signup' -- signup
--'/categories' -- list of resource categories
--'/categories/:category' -- list of resources in a category
--'/resources/:id' -- specific resource detail
-
--'/api/auth/login' -- login
--'/api/auth/signup' -- signup
--'/api/resources' -- add a resource
+## User-facing routes
 
 ## `/login`
 
@@ -40,4 +29,3 @@ List of resources filtered by category parameter.
 ## '/resources/:id'
 Detail about a specific resource
 -[`/resources/:id`]
-
