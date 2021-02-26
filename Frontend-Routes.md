@@ -14,38 +14,30 @@ User-facing routes
 ## `/login`
 
 Log In Page
-
-### Routes Used
-
-- [`GET /login`]
-- [`POST /api/auth/login`]
+- [`/login`]
 
 ## `/signup`
 
 Registration page
+- [`/signup`]
 
-### Routes Used
 
-- [`GET /signup`]
-- [`POST /api/auth/signup`]
+## `/` Splash Page
 
-## `/`
+Home page rendered whether user is logged in our not.
+Main component is the map component that shows all resources available
+- [`/`]
 
-Authentication required to claim
-
-Navigation bar, map of resources, recent resources, search bar, login, signup
-
-## '/categories'
+## '/resources'
 
 List of resource categories which will link to a list of all resources in a particular category.
+-[`/resources`]
 
-## '/categories/:category'
-
-list of resources filtered by category parameter.
+## '/categories/:categoryId'
+List of resources filtered by category parameter.
+-[`/categories/:categoryId`]
 
 ## '/resources/:id'
-
- a specific resource details
-
-### api routes used
+Detail about a specific resource
+-[`/resources/:id`]
 
